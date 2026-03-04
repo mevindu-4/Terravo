@@ -1,0 +1,1093 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terravo · AIoT Agriculture Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ══════════════════ MOBILE HEADER ══════════════════ -->
+    <header class="mobile-header">
+        <div class="mobile-header-left">
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="logo-mark">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="15" stroke="url(#lg1)" stroke-width="2" />
+                    <path d="M16 8c0 4-4 6-4 10a4 4 0 0 0 8 0c0-4-4-6-4-10z" fill="url(#lg2)" />
+                    <defs>
+                        <linearGradient id="lg1" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#4ade80" />
+                            <stop offset="1" stop-color="#16a34a" />
+                        </linearGradient>
+                        <linearGradient id="lg2" x1="0" y1="0" x2="0" y2="32">
+                            <stop stop-color="#86efac" />
+                            <stop offset="1" stop-color="#15803d" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-name">Terravo</span>
+        </div>
+        <div class="mobile-header-right">
+            <span class="ai-badge">AI Active</span>
+            <div class="avatar" aria-label="User profile">M</div>
+        </div>
+    </header>
+
+    <!-- ══════════════════ MOBILE OVERLAY NAV ══════════════════ -->
+    <div class="overlay-nav" id="overlayNav">
+        <button class="close-nav" id="closeNav" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" width="18" height="18">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg></button>
+        <nav class="overlay-links">
+            <a href="#" class="nav-link active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
+                        <path d="M9 21V12h6v9" />
+                    </svg></span>Home</a>
+            <a href="#" class="nav-link" data-view="live"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4" />
+                    </svg></span>Live View</a>
+            <a href="#" class="nav-link" data-view="sensors"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+                    </svg></span>Sensors</a>
+            <a href="#" class="nav-link" data-view="plant"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M12 22V12M12 12C12 12 7 10 7 5a5 5 0 0110 0c0 5-5 7-5 7z" />
+                    </svg></span>AI Plant</a>
+            <a href="#" class="nav-link" data-view="activity"><span class="nav-icon"><svg viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg></span>Activity</a>
+        </nav>
+    </div>
+
+    <!-- ══════════════════ MAIN LAYOUT ══════════════════ -->
+    <div class="app-shell">
+
+        <!-- ─── LEFT SIDEBAR ─── -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-mark">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="15" stroke="url(#lg3)" stroke-width="2" />
+                        <path d="M16 8c0 4-4 6-4 10a4 4 0 0 0 8 0c0-4-4-6-4-10z" fill="url(#lg4)" />
+                        <defs>
+                            <linearGradient id="lg3" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#4ade80" />
+                                <stop offset="1" stop-color="#16a34a" />
+                            </linearGradient>
+                            <linearGradient id="lg4" x1="0" y1="0" x2="0" y2="32">
+                                <stop stop-color="#86efac" />
+                                <stop offset="1" stop-color="#15803d" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="brand-name">Terravo</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="home" title="Home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
+                        <path d="M9 21V12h6v9" />
+                    </svg>
+                    <span>Home</span>
+                </button>
+                <button class="nav-item" data-view="live" title="Live View">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4M3 3a14 14 0 000 18M21 3a14 14 0 010 18" />
+                    </svg>
+                    <span>Live View</span>
+                </button>
+                <button class="nav-item" data-view="sensors" title="Sensors">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+                    </svg>
+                    <span>Sensors</span>
+                </button>
+                <button class="nav-item" data-view="plant" title="AI Plant">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22V12M12 12C12 12 7 10 7 5a5 5 0 0 1 10 0c0 5-5 7-5 7z" />
+                        <path d="M12 12c0 0-3-2-3-6" />
+                    </svg>
+                    <span>AI Plant</span>
+                </button>
+                <button class="nav-item" data-view="activity" title="Activity">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    <span>Activity</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-chip">
+                    <div class="avatar">M</div>
+                    <div class="user-info">
+                        <span class="user-name">Mevindu</span>
+                        <span class="user-role">Agronomist</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ─── MAIN CONTENT ─── -->
+        <main class="main-content">
+
+            <!-- HEADER BAR -->
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <h1 class="page-title">Field Station · Plot A1</h1>
+                    <div class="status-chips">
+                        <span class="chip chip-live"><span class="dot-pulse"></span> Live</span>
+                        <span class="chip chip-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="12" height="12">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 7V5a2 2 0 00-4 0v2M12 12v3M8 12h8" />
+                            </svg> AI Monitoring</span>
+                        <span class="chip chip-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="12" height="12">
+                                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg> Colombo, LK</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <button class="btn-outline" id="editBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"
+                            height="14">
+                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+                        </svg>
+                        Edit
+                    </button>
+                    <button class="btn-primary" id="addSensorBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14"
+                            height="14">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Add Sensor
+                    </button>
+                </div>
+            </div>
+
+            <!-- ─── CENTER SPLIT ─── -->
+            <div class="center-grid">
+
+                <!-- VIRTUAL PLANT PANEL -->
+                <div class="plant-panel glass-card">
+                    <div class="plant-panel-header">
+                        <div>
+                            <h2 class="panel-title">AI Virtual Plant</h2>
+                            <p class="panel-sub">Paddy · Oryza sativa</p>
+                        </div>
+                        <div class="health-badge health-good">
+                            <span class="health-dot"></span>
+                            Healthy — 94%
+                        </div>
+                    </div>
+
+                    <!-- PLANT SCENE -->
+                    <div class="plant-scene" id="plantScene">
+                        <div class="scene-grid"></div>
+                        <div class="glow-ring"></div>
+
+                        <!-- SVG Paddy (Rice) Plant -->
+                        <svg class="plant-svg" viewBox="0 0 240 340" fill="none" id="plantSvg">
+                            <ellipse cx="120" cy="322" rx="72" ry="14" fill="url(#soilGrad)" opacity="0.75" />
+                            <path class="stem"
+                                d="M120 318 C119 285 121 250 120 215 C119 182 121 148 120 115 C119 88 120 62 119 38"
+                                stroke="url(#culmGrad)" stroke-width="4.2" stroke-linecap="round" />
+                            <path class="stem"
+                                d="M105 318 C103 285 105 252 104 220 C103 190 105 162 103 132 C102 108 104 84 102 58"
+                                stroke="url(#culmGrad)" stroke-width="3.3" stroke-linecap="round" />
+                            <path class="stem"
+                                d="M135 318 C137 285 135 254 136 222 C137 193 135 164 137 135 C138 110 136 86 138 60"
+                                stroke="url(#culmGrad)" stroke-width="3.3" stroke-linecap="round" />
+                            <path class="stem" d="M92 318 C88 285 86 255 84 224 C82 196 80 170 78 142"
+                                stroke="url(#culmGrad)" stroke-width="2.6" stroke-linecap="round" />
+                            <path class="stem" d="M148 318 C151 285 153 256 155 225 C157 198 159 172 161 144"
+                                stroke="url(#culmGrad)" stroke-width="2.6" stroke-linecap="round" />
+                            <path class="leaf leaf-l" d="M120 262 C108 248 88 238 64 233" stroke="url(#leafGrad)"
+                                stroke-width="5.5" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-r" d="M120 262 C132 248 152 238 176 233" stroke="url(#leafGrad)"
+                                stroke-width="5.5" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-l2" d="M120 197 C106 183 84 172 58 168" stroke="url(#leafGrad2)"
+                                stroke-width="5" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-r2" d="M120 197 C134 183 156 172 182 168" stroke="url(#leafGrad2)"
+                                stroke-width="5" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-t1" d="M119 144 C108 130 90 120 68 116" stroke="url(#leafGrad)"
+                                stroke-width="4.5" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-t2" d="M119 144 C130 130 150 120 172 116" stroke="url(#leafGrad)"
+                                stroke-width="4.5" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-t3" d="M119 90 C114 75 108 60 102 46" stroke="url(#leafGrad2)"
+                                stroke-width="4" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-t3" d="M119 90 C124 75 130 60 136 46" stroke="url(#leafGrad)"
+                                stroke-width="4" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-l" d="M104 248 C92 234 74 224 52 220" stroke="url(#leafGrad2)"
+                                stroke-width="4" stroke-linecap="round" fill="none" />
+                            <path class="leaf leaf-r" d="M136 248 C148 234 166 224 188 220" stroke="url(#leafGrad2)"
+                                stroke-width="4" stroke-linecap="round" fill="none" />
+                            <!-- Panicle 1 -->
+                            <path class="panicle" d="M119 38 C117 26 114 14 110 4" stroke="url(#panicleGrad)"
+                                stroke-width="2.2" stroke-linecap="round" />
+                            <line class="grain-branch" x1="117" y1="32" x2="106" y2="20" stroke="url(#panicleGrad)"
+                                stroke-width="1.6" stroke-linecap="round" />
+                            <line class="grain-branch" x1="115" y1="24" x2="103" y2="13" stroke="url(#panicleGrad)"
+                                stroke-width="1.5" stroke-linecap="round" />
+                            <line class="grain-branch" x1="117" y1="32" x2="128" y2="19" stroke="url(#panicleGrad)"
+                                stroke-width="1.4" stroke-linecap="round" />
+                            <line class="grain-branch" x1="115" y1="24" x2="127" y2="12" stroke="url(#panicleGrad)"
+                                stroke-width="1.4" stroke-linecap="round" />
+                            <ellipse class="grain" cx="105" cy="19" rx="4.2" ry="2.6" transform="rotate(-22 105 19)"
+                                fill="url(#grainGold)" />
+                            <ellipse class="grain" cx="101" cy="11" rx="4" ry="2.4" transform="rotate(-28 101 11)"
+                                fill="url(#grainGrad)" />
+                            <ellipse class="grain" cx="129" cy="18" rx="4.2" ry="2.6" transform="rotate(22 129 18)"
+                                fill="url(#grainGold)" />
+                            <ellipse class="grain" cx="128" cy="11" rx="4" ry="2.4" transform="rotate(28 128 11)"
+                                fill="url(#grainGrad)" />
+                            <ellipse class="grain" cx="111" cy="3" rx="3.8" ry="2.3" transform="rotate(-5 111 3)"
+                                fill="url(#grainGold)" />
+                            <!-- Panicle 2 -->
+                            <path class="panicle" d="M102 58 C99 46 95 32 91 20" stroke="url(#panicleGrad)"
+                                stroke-width="1.9" stroke-linecap="round" />
+                            <line class="grain-branch" x1="100" y1="50" x2="89" y2="38" stroke="url(#panicleGrad)"
+                                stroke-width="1.4" stroke-linecap="round" />
+                            <line class="grain-branch" x1="97" y1="40" x2="86" y2="29" stroke="url(#panicleGrad)"
+                                stroke-width="1.4" stroke-linecap="round" />
+                            <ellipse class="grain" cx="88" cy="37" rx="4" ry="2.4" transform="rotate(-24 88 37)"
+                                fill="url(#grainGrad)" />
+                            <ellipse class="grain" cx="85" cy="28" rx="3.8" ry="2.3" transform="rotate(-30 85 28)"
+                                fill="url(#grainGold)" />
+                            <ellipse class="grain" cx="91" cy="19" rx="3.6" ry="2.2" transform="rotate(-10 91 19)"
+                                fill="url(#grainGold)" />
+                            <!-- Panicle 3 -->
+                            <path class="panicle" d="M138 60 C141 48 145 34 148 22" stroke="url(#panicleGrad)"
+                                stroke-width="1.9" stroke-linecap="round" />
+                            <line class="grain-branch" x1="140" y1="52" x2="151" y2="40" stroke="url(#panicleGrad)"
+                                stroke-width="1.4" stroke-linecap="round" />
+                            <line class="grain-branch" x1="143" y1="42" x2="154" y2="31" stroke="url(#panicleGrad)"
+                                stroke-width="1.4" stroke-linecap="round" />
+                            <ellipse class="grain" cx="152" cy="39" rx="4" ry="2.4" transform="rotate(24 152 39)"
+                                fill="url(#grainGrad)" />
+                            <ellipse class="grain" cx="155" cy="30" rx="3.8" ry="2.3" transform="rotate(30 155 30)"
+                                fill="url(#grainGold)" />
+                            <ellipse class="grain" cx="149" cy="21" rx="3.6" ry="2.2" transform="rotate(10 149 21)"
+                                fill="url(#grainGold)" />
+                            <!-- Panicle 4 outer left -->
+                            <path class="panicle" d="M78 142 C74 128 70 114 66 102" stroke="url(#panicleGrad)"
+                                stroke-width="1.6" stroke-linecap="round" />
+                            <line class="grain-branch" x1="76" y1="132" x2="65" y2="120" stroke="url(#panicleGrad)"
+                                stroke-width="1.2" />
+                            <ellipse class="grain" cx="64" cy="119" rx="3.5" ry="2.1" transform="rotate(-26 64 119)"
+                                fill="url(#grainGrad)" />
+                            <ellipse class="grain" cx="67" cy="101" rx="3.3" ry="2" transform="rotate(-10 67 101)"
+                                fill="url(#grainGold)" />
+                            <!-- Panicle 5 outer right -->
+                            <path class="panicle" d="M161 144 C165 130 169 116 172 104" stroke="url(#panicleGrad)"
+                                stroke-width="1.6" stroke-linecap="round" />
+                            <line class="grain-branch" x1="163" y1="134" x2="174" y2="122" stroke="url(#panicleGrad)"
+                                stroke-width="1.2" />
+                            <ellipse class="grain" cx="175" cy="121" rx="3.5" ry="2.1" transform="rotate(26 175 121)"
+                                fill="url(#grainGrad)" />
+                            <ellipse class="grain" cx="172" cy="103" rx="3.3" ry="2" transform="rotate(10 172 103)"
+                                fill="url(#grainGold)" />
+                            <!-- Particles & scan -->
+                            <circle class="particle p1" cx="82" cy="200" r="2.5" fill="#16a34a" opacity="0.9" />
+                            <circle class="particle p2" cx="158" cy="185" r="2" fill="#22c55e" opacity="0.8" />
+                            <circle class="particle p3" cx="120" cy="130" r="2" fill="#15803d" opacity="0.9" />
+                            <circle class="particle p4" cx="62" cy="172" r="1.8" fill="#16a34a" opacity="0.8" />
+                            <circle class="particle p5" cx="178" cy="168" r="1.8" fill="#15803d" opacity="0.8" />
+                            <rect class="scan-line" x="20" width="200" height="1.5" rx="1" fill="url(#scanGrad)"
+                                opacity="0.45" />
+                            <defs>
+                                <linearGradient id="culmGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop stop-color="#4ade80" />
+                                    <stop offset="1" stop-color="#166534" />
+                                </linearGradient>
+                                <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop stop-color="#86efac" />
+                                    <stop offset="1" stop-color="#22c55e" />
+                                </linearGradient>
+                                <linearGradient id="leafGrad2" x1="0" y1="0" x2="1" y2="0">
+                                    <stop stop-color="#4ade80" />
+                                    <stop offset="1" stop-color="#16a34a" />
+                                </linearGradient>
+                                <linearGradient id="panicleGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop stop-color="#d4a017" />
+                                    <stop offset="1" stop-color="#92400e" />
+                                </linearGradient>
+                                <radialGradient id="grainGrad" cx="35%" cy="30%">
+                                    <stop stop-color="#fde68a" />
+                                    <stop offset="0.6" stop-color="#d4a017" />
+                                    <stop offset="1" stop-color="#92400e" />
+                                </radialGradient>
+                                <radialGradient id="grainGold" cx="35%" cy="30%">
+                                    <stop stop-color="#fef3c7" />
+                                    <stop offset="0.6" stop-color="#f59e0b" />
+                                    <stop offset="1" stop-color="#b45309" />
+                                </radialGradient>
+                                <radialGradient id="soilGrad" cx="50%" cy="50%">
+                                    <stop stop-color="#92400e" />
+                                    <stop offset="1" stop-color="#3b1500" />
+                                </radialGradient>
+                                <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop stop-color="#22c55e" stop-opacity="0" />
+                                    <stop offset="0.5" stop-color="#22c55e" />
+                                    <stop offset="1" stop-color="#22c55e" stop-opacity="0" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+                        <!-- Floating data chips -->
+                        <div class="float-chip fc-moisture" style="top:55%;left:4%"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" width="12" height="12">
+                                <path d="M12 2C6 9 4 13 4 16a8 8 0 0016 0c0-3-2-7-8-14z" />
+                            </svg> 74%</div>
+                        <div class="float-chip fc-light" style="top:22%;right:4%"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" width="12" height="12">
+                                <circle cx="12" cy="12" r="5" />
+                                <path
+                                    d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                            </svg> Good</div>
+                        <div class="float-chip fc-ph" style="top:70%;right:6%"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" width="12" height="12">
+                                <path
+                                    d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+                            </svg> pH 6.8</div>
+                    </div>
+
+                    <!-- HEALTH BAR -->
+                    <div class="health-bar-wrap">
+                        <div class="health-labels"><span>Plant Vitality</span><span class="health-val">94%</span></div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:94%"></div>
+                        </div>
+                    </div>
+
+                    <!-- QUICK ACTION CHIPS -->
+                    <div class="action-chips">
+                        <button class="action-chip" id="waterBtn" title="Water plant"><svg viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+                                <path d="M12 2C6 9 4 13 4 16a8 8 0 0016 0c0-3-2-7-8-14z" />
+                            </svg> Water Now</button>
+                        <button class="action-chip" id="analyzeBtn" title="AI Analysis"><svg viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 7V5a2 2 0 00-4 0v2M12 12v3M8 12h8" />
+                            </svg> AI Scan</button>
+                        <button class="action-chip" id="growthBtn" title="Growth Forecast"><svg viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                                <polyline points="16 7 22 7 22 13" />
+                            </svg> Forecast</button>
+                    </div>
+                </div>
+
+                <!-- SENSOR RIGHT PANEL -->
+                <div class="sensor-panel">
+
+                    <!-- SOIL MOISTURE -->
+                    <div class="sensor-card glass-card" id="card-moisture">
+                        <div class="sensor-card-header">
+                            <div class="sensor-icon-wrap si-blue"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <path d="M12 2C6 9 4 13 4 16a8 8 0 0016 0c0-3-2-7-8-14z" />
+                                </svg></div>
+                            <div class="sensor-info">
+                                <span class="sensor-name">Soil Moisture</span>
+                                <span class="sensor-loc">10cm depth</span>
+                            </div>
+                            <label class="toggle" title="Toggle moisture sensor">
+                                <input type="checkbox" checked id="toggle-moisture" />
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                        <div class="sensor-value-row">
+                            <span class="sensor-val">74<span class="sensor-unit">%</span></span>
+                            <div class="sparkline-wrap">
+                                <canvas class="sparkline" id="spark-moisture" width="80" height="30"></canvas>
+                            </div>
+                        </div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill gf-blue" style="width:74%"></div>
+                        </div>
+                        <div class="sensor-footer"><span class="tag tag-ok"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" width="10" height="10">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg> Optimal</span><span class="sensor-time">2 min ago</span></div>
+                    </div>
+
+                    <!-- SOIL TEMPERATURE -->
+                    <div class="sensor-card glass-card" id="card-temp">
+                        <div class="sensor-card-header">
+                            <div class="sensor-icon-wrap si-orange"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z" />
+                                </svg></div>
+                            <div class="sensor-info">
+                                <span class="sensor-name">Soil Temperature</span>
+                                <span class="sensor-loc">Surface</span>
+                            </div>
+                            <label class="toggle" title="Toggle temperature sensor">
+                                <input type="checkbox" checked id="toggle-temp" />
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                        <div class="sensor-value-row">
+                            <span class="sensor-val">26.4<span class="sensor-unit">°C</span></span>
+                            <div class="sparkline-wrap">
+                                <canvas class="sparkline" id="spark-temp" width="80" height="30"></canvas>
+                            </div>
+                        </div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill gf-orange" style="width:66%"></div>
+                        </div>
+                        <div class="sensor-footer"><span class="tag tag-ok"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" width="10" height="10">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg> Optimal</span><span class="sensor-time">1 min ago</span></div>
+                    </div>
+
+                    <!-- SOIL pH -->
+                    <div class="sensor-card glass-card" id="card-ph">
+                        <div class="sensor-card-header">
+                            <div class="sensor-icon-wrap si-purple"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0-9h10M3 9h18" />
+                                </svg></div>
+                            <div class="sensor-info">
+                                <span class="sensor-name">Soil pH</span>
+                                <span class="sensor-loc">Root zone</span>
+                            </div>
+                            <label class="toggle" title="Toggle pH sensor">
+                                <input type="checkbox" checked id="toggle-ph" />
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                        <div class="sensor-value-row">
+                            <span class="sensor-val">6.8<span class="sensor-unit">pH</span></span>
+                            <div class="sparkline-wrap">
+                                <canvas class="sparkline" id="spark-ph" width="80" height="30"></canvas>
+                            </div>
+                        </div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill gf-purple" style="width:68%"></div>
+                        </div>
+                        <div class="sensor-footer"><span class="tag tag-ok"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" width="10" height="10">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg> Neutral</span><span class="sensor-time">3 min ago</span></div>
+                    </div>
+
+                    <!-- LIGHT INTENSITY -->
+                    <div class="sensor-card glass-card" id="card-light">
+                        <div class="sensor-card-header">
+                            <div class="sensor-icon-wrap si-yellow"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <circle cx="12" cy="12" r="5" />
+                                    <path
+                                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                                </svg></div>
+                            <div class="sensor-info">
+                                <span class="sensor-name">Light Intensity</span>
+                                <span class="sensor-loc">Canopy</span>
+                            </div>
+                            <label class="toggle" title="Toggle light sensor">
+                                <input type="checkbox" checked id="toggle-light" />
+                                <span class="toggle-track"></span>
+                            </label>
+                        </div>
+                        <div class="sensor-value-row">
+                            <span class="sensor-val">48.2<span class="sensor-unit">klux</span></span>
+                            <div class="sparkline-wrap">
+                                <canvas class="sparkline" id="spark-light" width="80" height="30"></canvas>
+                            </div>
+                        </div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill gf-yellow" style="width:80%"></div>
+                        </div>
+                        <div class="sensor-footer"><span class="tag tag-warn"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" width="10" height="10">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg> High</span><span class="sensor-time">Just now</span></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ─── GROWTH STAGE TRACKER ─── -->
+            <div class="growth-strip glass-card">
+                <div class="gs-header">
+                    <div class="gs-title-group">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path d="M12 22V12M12 12C12 12 7 10 7 5a5 5 0 0110 0c0 5-5 7-5 7z" />
+                        </svg>
+                        <span class="gs-title">Crop Growth Stage</span>
+                        <span class="gs-sub">Oryza sativa · Samba Variety</span>
+                    </div>
+                    <div class="gs-meta">
+                        <span class="gs-day-badge">Day 38 / 120</span>
+                        <span class="tag tag-ok">Tillering Phase</span>
+                    </div>
+                </div>
+                <div class="gs-track">
+                    <div class="gs-bar-bg">
+                        <div class="gs-bar-fill" style="width:32%"></div>
+                    </div>
+                    <div class="gs-stages">
+                        <div class="gs-node done">
+                            <div class="gs-dot"></div><span>Germination</span><small>0–7d</small>
+                        </div>
+                        <div class="gs-node done">
+                            <div class="gs-dot"></div><span>Seedling</span><small>7–21d</small>
+                        </div>
+                        <div class="gs-node active">
+                            <div class="gs-dot"></div><span>Tillering</span><small>21–50d</small>
+                        </div>
+                        <div class="gs-node">
+                            <div class="gs-dot"></div><span>Elongation</span><small>50–65d</small>
+                        </div>
+                        <div class="gs-node">
+                            <div class="gs-dot"></div><span>Booting</span><small>65–75d</small>
+                        </div>
+                        <div class="gs-node">
+                            <div class="gs-dot"></div><span>Heading</span><small>75–85d</small>
+                        </div>
+                        <div class="gs-node">
+                            <div class="gs-dot"></div><span>Flowering</span><small>85–95d</small>
+                        </div>
+                        <div class="gs-node">
+                            <div class="gs-dot"></div><span>Ripening</span><small>95–120d</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="gs-footer">
+                    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12"
+                            height="12">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg> Harvest est. in <strong>82 days</strong> (May 18, 2026)</span>
+                    <span>GDD accumulated: <strong>382 °C·days</strong> / 1240 target</span>
+                    <span>Tiller count: <strong>18–22 / hill</strong> <span class="tag tag-ok"
+                            style="font-size:10px;padding:2px 6px">Optimal</span></span>
+                </div>
+            </div>
+
+            <!-- ─── AI PREDICTION CARDS ─── -->
+            <div class="ai-pred-grid">
+
+                <!-- IRRIGATION -->
+                <div class="pred-card glass-card pc-blue">
+                    <div class="pred-header">
+                        <div class="pred-icon-wrap pi-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"
+                                height="20">
+                                <path d="M12 2C6 9 4 13 4 16a8 8 0 0016 0c0-3-2-7-8-14z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="pred-title">Irrigation Prediction</div>
+                            <div class="pred-sub">AI · Soil-Water Balance Model</div>
+                        </div>
+                        <div class="pred-conf">
+                            <div class="conf-ring" style="--pct:91%">
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(59,130,246,0.15)"
+                                        stroke-width="3" />
+                                    <circle cx="18" cy="18" r="14" fill="none" stroke="#3b82f6" stroke-width="3"
+                                        stroke-dasharray="80.2 100" stroke-linecap="round"
+                                        transform="rotate(-90 18 18)" />
+                                </svg>
+                                <span>91%</span>
+                            </div>
+                            <small>confidence</small>
+                        </div>
+                    </div>
+                    <div class="pred-action-banner pi-blue-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <strong>Irrigate in 4 hours</strong>
+                        <span class="tag"
+                            style="background:rgba(59,130,246,0.15);color:#3b82f6;border:none">Scheduled</span>
+                    </div>
+                    <div class="pred-metrics">
+                        <div class="pred-metric"><span class="pm-label">Volume</span><span class="pm-val">12 L/m²</span>
+                        </div>
+                        <div class="pred-metric"><span class="pm-label">Duration</span><span class="pm-val">~28
+                                min</span></div>
+                        <div class="pred-metric"><span class="pm-label">CWSI</span><span class="pm-val">0.12 <small
+                                    style="color:#22c55e">Low</small></span></div>
+                        <div class="pred-metric"><span class="pm-label">ET₀ today</span><span class="pm-val">4.2
+                                mm</span></div>
+                    </div>
+                    <div class="pred-footer">
+                        <button class="btn-pred" id="approveIrrigate">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13"
+                                height="13">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Approve
+                        </button>
+                        <button class="btn-pred btn-pred-outline" id="skipIrrigate">Skip</button>
+                        <span class="pred-timestamp">Updated 2 min ago</span>
+                    </div>
+                </div>
+
+                <!-- FERTILIZER -->
+                <div class="pred-card glass-card pc-green">
+                    <div class="pred-header">
+                        <div class="pred-icon-wrap pi-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"
+                                height="20">
+                                <path d="M12 22V12M12 12C12 12 7 10 7 5a5 5 0 0110 0c0 5-5 7-5 7z" />
+                                <line x1="8" y1="18" x2="16" y2="18" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="pred-title">Fertilizer Recommendation</div>
+                            <div class="pred-sub">AI · N-P-K Deficiency Model</div>
+                        </div>
+                        <div class="pred-conf">
+                            <div class="conf-ring" style="--pct:88%">
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(34,197,94,0.15)"
+                                        stroke-width="3" />
+                                    <circle cx="18" cy="18" r="14" fill="none" stroke="#22c55e" stroke-width="3"
+                                        stroke-dasharray="77.7 100" stroke-linecap="round"
+                                        transform="rotate(-90 18 18)" />
+                                </svg>
+                                <span>88%</span>
+                            </div>
+                            <small>confidence</small>
+                        </div>
+                    </div>
+                    <div class="pred-action-banner pi-green-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                        </svg>
+                        <strong>Apply top-dress in 2 days</strong>
+                        <span class="tag"
+                            style="background:rgba(34,197,94,0.15);color:#16a34a;border:none">Pending</span>
+                    </div>
+                    <div class="pred-metrics">
+                        <div class="pred-metric"><span class="pm-label">N (Urea)</span><span class="pm-val pm-warn">45
+                                kg/ha</span></div>
+                        <div class="pred-metric"><span class="pm-label">P₂O₅</span><span class="pm-val">18 kg/ha</span>
+                        </div>
+                        <div class="pred-metric"><span class="pm-label">K₂O</span><span class="pm-val">22 kg/ha</span>
+                        </div>
+                        <div class="pred-metric"><span class="pm-label">Method</span><span
+                                class="pm-val">Broadcast</span></div>
+                    </div>
+                    <div class="npk-bars">
+                        <div class="npk-row"><span>N</span>
+                            <div class="npk-track">
+                                <div class="npk-fill" style="width:62%;background:#f59e0b"></div>
+                            </div><small>Low</small>
+                        </div>
+                        <div class="npk-row"><span>P</span>
+                            <div class="npk-track">
+                                <div class="npk-fill" style="width:75%;background:#22c55e"></div>
+                            </div><small>OK</small>
+                        </div>
+                        <div class="npk-row"><span>K</span>
+                            <div class="npk-track">
+                                <div class="npk-fill" style="width:80%;background:#22c55e"></div>
+                            </div><small>OK</small>
+                        </div>
+                    </div>
+                    <div class="pred-footer">
+                        <button class="btn-pred" id="approveFertilizer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13"
+                                height="13">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Approve
+                        </button>
+                        <button class="btn-pred btn-pred-outline" id="skipFertilizer">Skip</button>
+                        <span class="pred-timestamp">Updated 5 min ago</span>
+                    </div>
+                </div>
+
+                <!-- DISEASE & PEST RISK -->
+                <div class="pred-card glass-card pc-amber">
+                    <div class="pred-header">
+                        <div class="pred-icon-wrap pi-amber">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"
+                                height="20">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="pred-title">Disease &amp; Pest Risk</div>
+                            <div class="pred-sub">AI · Epidemiological Model</div>
+                        </div>
+                        <div class="pred-conf">
+                            <div class="conf-ring" style="--pct:76%">
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(245,158,11,0.15)"
+                                        stroke-width="3" />
+                                    <circle cx="18" cy="18" r="14" fill="none" stroke="#f59e0b" stroke-width="3"
+                                        stroke-dasharray="67.1 100" stroke-linecap="round"
+                                        transform="rotate(-90 18 18)" />
+                                </svg>
+                                <span>76%</span>
+                            </div>
+                            <small>confidence</small>
+                        </div>
+                    </div>
+                    <div class="pred-action-banner pi-amber-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                        <strong>Brown Spot risk: Medium</strong>
+                        <span class="tag"
+                            style="background:rgba(245,158,11,0.15);color:#d97706;border:none">Monitor</span>
+                    </div>
+                    <div class="risk-list">
+                        <div class="risk-row">
+                            <span class="risk-name">Rice Blast</span>
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar-fill" style="width:20%;background:#22c55e"></div>
+                            </div>
+                            <span class="risk-tag low">Low</span>
+                        </div>
+                        <div class="risk-row">
+                            <span class="risk-name">Brown Spot</span>
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar-fill" style="width:55%;background:#f59e0b"></div>
+                            </div>
+                            <span class="risk-tag med">Medium</span>
+                        </div>
+                        <div class="risk-row">
+                            <span class="risk-name">BPH (Hopper)</span>
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar-fill" style="width:15%;background:#22c55e"></div>
+                            </div>
+                            <span class="risk-tag low">Low</span>
+                        </div>
+                        <div class="risk-row">
+                            <span class="risk-name">Sheath Blight</span>
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar-fill" style="width:30%;background:#22c55e"></div>
+                            </div>
+                            <span class="risk-tag low">Low</span>
+                        </div>
+                    </div>
+                    <div class="pred-footer">
+                        <button class="btn-pred btn-pred-amber" id="viewDiseaseReport">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13"
+                                height="13">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                            </svg> Full Report
+                        </button>
+                        <span class="pred-timestamp">Updated 8 min ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── FIELD INTELLIGENCE ROW ─── -->
+            <div class="field-intel-grid">
+
+                <!-- WEATHER -->
+                <div class="fi-card glass-card">
+                    <div class="fi-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            width="13" height="13">
+                            <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" />
+                        </svg> Weather</div>
+                    <div class="weather-now">
+                        <div class="w-temp">28°<span>C</span></div>
+                        <div class="w-detail">
+                            <span>Partly Cloudy</span>
+                            <span>Humidity 72%</span>
+                            <span>Wind 14 km/h SW</span>
+                        </div>
+                    </div>
+                    <div class="weather-forecast">
+                        <div class="wf-day"><span>Today</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="14" height="14">
+                                <circle cx="12" cy="12" r="5" />
+                                <path
+                                    d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                            </svg><span>32 / 24°</span></div>
+                        <div class="wf-day"><span>Thu</span><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6"
+                                stroke-width="2" width="14" height="14">
+                                <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" />
+                                <path d="M13 18v2M9 19l1-2" stroke="#3b82f6" />
+                            </svg><span>29 / 22°</span></div>
+                        <div class="wf-day"><span>Fri</span><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6"
+                                stroke-width="2" width="14" height="14">
+                                <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" />
+                            </svg><span>27 / 21°</span></div>
+                        <div class="wf-day"><span>Sat</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="14" height="14">
+                                <circle cx="12" cy="12" r="5" />
+                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2" />
+                            </svg><span>31 / 23°</span></div>
+                    </div>
+                    <div class="fi-sub-row"><span class="tag"
+                            style="background:rgba(59,130,246,0.1);color:#3b82f6;border:none;font-size:10px">Rain
+                            expected Thu 4mm</span></div>
+                </div>
+
+                <!-- ET₀ & WATER STRESS -->
+                <div class="fi-card glass-card">
+                    <div class="fi-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            width="13" height="13">
+                            <path d="M12 2C6 9 4 13 4 16a8 8 0 0016 0c0-3-2-7-8-14z" />
+                        </svg> Water Stress</div>
+                    <div class="fi-big-val">0.12 <span class="fi-unit">CWSI</span></div>
+                    <div class="fi-status-row">
+                        <span class="tag tag-ok">No Stress</span>
+                        <span style="font-size:11px;color:var(--text-muted)">Threshold: 0.35</span>
+                    </div>
+                    <div class="fi-metrics">
+                        <div class="fi-metric"><span>ET₀</span><strong>4.2 mm/day</strong></div>
+                        <div class="fi-metric"><span>ETc</span><strong>5.1 mm/day</strong></div>
+                        <div class="fi-metric"><span>Kc</span><strong>1.21</strong></div>
+                        <div class="fi-metric"><span>Deficit</span><strong>0.9 mm</strong></div>
+                    </div>
+                </div>
+
+                <!-- GDD & PHENOLOGY -->
+                <div class="fi-card glass-card">
+                    <div class="fi-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            width="13" height="13">
+                            <path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z" />
+                        </svg> Thermal Units</div>
+                    <div class="fi-big-val">382 <span class="fi-unit">GDD</span></div>
+                    <div class="gdd-bar-wrap">
+                        <div class="gdd-bar-track">
+                            <div class="gdd-bar-fill" style="width:31%"></div>
+                        </div>
+                        <div class="gdd-labels"><span>0</span><span>Tillering 480</span><span>1240</span></div>
+                    </div>
+                    <div class="fi-metrics">
+                        <div class="fi-metric"><span>Base Temp</span><strong>10°C</strong></div>
+                        <div class="fi-metric"><span>Avg T°</span><strong>26.4°C</strong></div>
+                        <div class="fi-metric"><span>Daily GDD</span><strong>+16.4</strong></div>
+                        <div class="fi-metric"><span>To Heading</span><strong>~58d</strong></div>
+                    </div>
+                </div>
+
+                <!-- YIELD FORECAST -->
+                <div class="fi-card glass-card">
+                    <div class="fi-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            width="13" height="13">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                            <polyline points="16 7 22 7 22 13" />
+                        </svg> Yield Forecast</div>
+                    <div class="fi-big-val">5.4 <span class="fi-unit">t/ha</span></div>
+                    <div class="fi-status-row">
+                        <span class="tag tag-ok">Above Average</span>
+                        <span style="font-size:11px;color:var(--text-muted)">Avg: 4.8 t/ha</span>
+                    </div>
+                    <div class="fi-metrics">
+                        <div class="fi-metric"><span>Range</span><strong>5.1–5.7 t/ha</strong></div>
+                        <div class="fi-metric"><span>Harvest</span><strong>May 18</strong></div>
+                        <div class="fi-metric"><span>Area</span><strong>2.4 ha</strong></div>
+                        <div class="fi-metric"><span>Total est.</span><strong>12.9 t</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── ACTIVE ALERTS ─── -->
+            <div class="alerts-row">
+                <div class="alerts-panel glass-card">
+                    <div class="alerts-header">
+                        <div class="alerts-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15"
+                                height="15">
+                                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+                            </svg>
+                            Active Alerts
+                        </div>
+                        <span class="alert-count">3 active</span>
+                    </div>
+                    <div class="alert-feed">
+                        <div class="alert-item alert-warn">
+                            <div class="alert-dot alert-dot-warn"></div>
+                            <div class="alert-body">
+                                <span class="alert-msg">Soil moisture trending downward — Zone B3</span>
+                                <span class="alert-time">12 min ago</span>
+                            </div>
+                            <button class="alert-action">Irrigate</button>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <div class="alert-dot alert-dot-info"></div>
+                            <div class="alert-body">
+                                <span class="alert-msg">N-Deficiency risk elevated based on NDVI analysis</span>
+                                <span class="alert-time">1h ago</span>
+                            </div>
+                            <button class="alert-action">View</button>
+                        </div>
+                        <div class="alert-item alert-ok">
+                            <div class="alert-dot alert-dot-ok"></div>
+                            <div class="alert-body">
+                                <span class="alert-msg">Irrigation cycle completed successfully — 12.1 L/m²</span>
+                                <span class="alert-time">3h ago</span>
+                            </div>
+                            <button class="alert-action">Dismiss</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK STATS -->
+                <div class="quick-stats-panel">
+                    <div class="qs-card glass-card">
+                        <div class="qs-icon" style="color:#3b82f6"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M12 2C6 9 4 13 4 16a8 8 0 0016 0c0-3-2-7-8-14z" />
+                            </svg></div>
+                        <div class="qs-info"><span class="qs-label">Total Irrigated</span><span class="qs-val">284
+                                L/m²</span></div>
+                        <span class="tag"
+                            style="background:rgba(59,130,246,0.1);color:#3b82f6;border:none;font-size:10px;margin-left:auto">This
+                            season</span>
+                    </div>
+                    <div class="qs-card glass-card">
+                        <div class="qs-icon" style="color:#22c55e"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 7V5a2 2 0 00-4 0v2M12 12v3M8 12h8" />
+                            </svg></div>
+                        <div class="qs-info"><span class="qs-label">AI Actions Taken</span><span
+                                class="qs-val">47</span></div>
+                        <span class="tag tag-ok" style="font-size:10px;padding:2px 6px;margin-left:auto">Active</span>
+                    </div>
+                    <div class="qs-card glass-card">
+                        <div class="qs-icon" style="color:#f59e0b"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                            </svg></div>
+                        <div class="qs-info"><span class="qs-label">Energy Used</span><span class="qs-val">18.4
+                                kWh</span></div>
+                        <span class="tag"
+                            style="background:rgba(245,158,11,0.1);color:#d97706;border:none;font-size:10px;margin-left:auto">Month</span>
+                    </div>
+                    <div class="qs-card glass-card">
+                        <div class="qs-icon" style="color:#8b5cf6"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                            </svg></div>
+                        <div class="qs-info"><span class="qs-label">Reports Generated</span><span
+                                class="qs-val">12</span></div>
+                        <span class="tag"
+                            style="background:rgba(139,92,246,0.1);color:#7c3aed;border:none;font-size:10px;margin-left:auto">This
+                            week</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── BOTTOM STATS BAR ─── -->
+            <div class="bottom-bar">
+                <div class="bottom-stat glass-card-sm">
+                    <div class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            width="20" height="20">
+                            <path d="M12 2C6 9 4 13 4 16a8 8 0 0016 0c0-3-2-7-8-14z" />
+                            <path d="M12 16v-4M10 14h4" opacity="0.5" />
+                        </svg></div>
+                    <div class="bs-info">
+                        <span class="bs-label">Water Level</span>
+                        <span class="bs-val">68%</span>
+                    </div>
+                    <div class="mini-ring">
+                        <svg viewBox="0 0 36 36">
+                            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(22,163,74,0.15)" stroke-width="3" />
+                            <circle cx="18" cy="18" r="14" fill="none" stroke="#22c55e" stroke-width="3"
+                                stroke-dasharray="59.7 100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bottom-stat glass-card-sm">
+                    <div class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            width="20" height="20">
+                            <path d="M12 22V12M12 12C12 12 7 10 7 5a5 5 0 0110 0c0 5-5 7-5 7z" />
+                        </svg></div>
+                    <div class="bs-info">
+                        <span class="bs-label">Fertilizer N-P-K</span>
+                        <span class="bs-val">5 · 3 · 4</span>
+                    </div>
+                    <span class="tag tag-ok" style="margin-left:auto">Balanced</span>
+                </div>
+
+                <div class="bottom-stat glass-card-sm">
+                    <div class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            width="20" height="20">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg></div>
+                    <div class="bs-info">
+                        <span class="bs-label">Last Watered</span>
+                        <span class="bs-val">3h 22m ago</span>
+                    </div>
+                    <button class="btn-mini" id="waterNowBtn">Water</button>
+                </div>
+
+                <div class="bottom-stat glass-card-sm">
+                    <div class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            width="20" height="20">
+                            <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" />
+                        </svg></div>
+                    <div class="bs-info">
+                        <span class="bs-label">Air Humidity</span>
+                        <span class="bs-val">62%</span>
+                    </div>
+                    <div class="mini-ring">
+                        <svg viewBox="0 0 36 36">
+                            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(59,130,246,0.15)"
+                                stroke-width="3" />
+                            <circle cx="18" cy="18" r="14" fill="none" stroke="#3b82f6" stroke-width="3"
+                                stroke-dasharray="54.9 100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- ══════════════════ TOAST ══════════════════ -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
